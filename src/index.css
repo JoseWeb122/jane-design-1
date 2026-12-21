@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Palette: Oat Milk + Light Forest Green ─────────────────────── */
+  --color-oat: #f3f0e7;
+  --color-ivory: #faf8f2;
+  --color-fern: #8b9b82; /* Light Forest Green — surfaces and accents */
+  --color-moss: #5e7057; /* deeper green that carries type at AA on oat */
+  --color-forest: #354a3d;
+  --color-sage: #c5cebc;
+  --color-taupe: #6e6252; /* warm taupe darkened to carry small type at AA */
+  --color-sand: #b6a994; /* the original Warm Taupe, kept for decoration */
+  --color-charcoal: #333630;
+  --color-deep: #24332a;
+
+  /* ── Type ───────────────────────────────────────────────────────── */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --text-display: clamp(2.6rem, 6.4vw, 5.6rem);
+  --text-h1: clamp(2.3rem, 5vw, 4.6rem);
+  --text-h2: clamp(1.9rem, 3.6vw, 3.4rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.9rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-oat);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* `clip` (not `hidden`) — `hidden` would make body a scroll container and
+       break every position:sticky element on the page. */
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-oat);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--color-forest);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+}
+
+@layer components {
+  /* Tracked micro-label — the signature typographic detail */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .label-sm {
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  /* tighter tracking so seven nav items fit a 1280px masthead */
+  .label-nav {
+    letter-spacing: 0.15em;
+    font-size: 0.68rem;
+  }
+
+  /* Oversized pale folio numeral that sits in the margin */
+  .folio {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    color: var(--color-sage);
+  }
+
+  .rule {
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 22%, transparent);
+  }
+
+  /* Paper grain — keeps the surface reading as uncoated stock */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+  .measure-tight {
+    max-width: 54ch;
+  }
+
+  /* Vertical marginal rail type */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 52s linear infinite;
+  will-change: transform;
+}
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slow-zoom {
+  animation: slowZoom 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Reveal initial state only when JS is present */
+.js [data-reveal] {
+  opacity: 0;
+}
+.js [data-reveal="wipe"] {
+  clip-path: inset(0 0 100% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-reveal="wipe"] {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
